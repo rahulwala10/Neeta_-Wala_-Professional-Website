@@ -1,0 +1,241 @@
+/* ============================================================
+   Neeta Wala — extra motion, gauges, meters, artefacts
+   ============================================================ */
+
+/* ---------- Hero static portrait ---------- */
+.hero-portrait {
+  width: 100%;
+  height: clamp(380px, 60vw, 470px);
+  object-fit: cover;
+  object-position: 50% 16%;
+  display: block;
+  border-radius: 999px 999px calc(var(--radius-lg) - 8px) calc(var(--radius-lg) - 8px);
+  background: #fff;
+}
+
+/* ---------- Rotating mandala artefacts ---------- */
+.artefact {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  animation: ringSpin 60s linear infinite;
+}
+.artefact svg { display: block; width: 100%; height: 100%; }
+.artefact--slow { animation-duration: 90s; animation-direction: reverse; }
+html[data-motion="off"] .artefact { animation: none; }
+.section, .hero { position: relative; }
+.section > .container, .hero > .container { position: relative; z-index: 1; }
+
+/* ---------- About radial gauges ---------- */
+.gauge-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 28px;
+}
+.gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 4px;
+}
+.gauge-svg { width: 116px; height: 116px; display: block; overflow: visible; }
+.gauge-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -54%);
+  text-align: center;
+  line-height: 1;
+}
+.gauge-center strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--maroon-deep);
+}
+.gauge-center span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Language skill meters ---------- */
+.skill-meters { display: grid; gap: 11px; margin-top: 4px; }
+.meter { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; }
+.meter-label { font-size: 12.5px; font-weight: 800; color: var(--maroon-deep); letter-spacing: 0.02em; }
+.meter-track { height: 7px; border-radius: 99px; background: var(--cream-2); overflow: hidden; }
+.meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+}
+.lang-card.is-open .meter-fill { animation: meterGrow 1s cubic-bezier(.22,1,.36,1) forwards; }
+.lang-card.is-open .meter:nth-child(2) .meter-fill { animation-delay: 0.08s; }
+.lang-card.is-open .meter:nth-child(3) .meter-fill { animation-delay: 0.16s; }
+.lang-card.is-open .meter:nth-child(4) .meter-fill { animation-delay: 0.24s; }
+@keyframes meterGrow { from { width: 0; } to { width: var(--w); } }
+
+/* ---------- Timeline scroll progress ---------- */
+.timeline { position: relative; }
+.tl-progress {
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(180deg, var(--saffron), var(--saffron-deep));
+  border-radius: 2px;
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(221, 122, 28, 0.5);
+  transition: height 0.15s linear;
+}
+.tl-dot { z-index: 2; transition: transform 0.4s var(--ease-out), border-color 0.4s, background 0.4s; }
+.tl-item.tl-reached .tl-dot { transform: scale(1.18); border-color: var(--saffron-deep); background: var(--saffron-soft); }
+
+/* ---------- Philosophy pulsing halo ---------- */
+.philosophy-center::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(221, 122, 28, 0.4);
+  animation: haloPulse 3.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes haloPulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+html[data-motion="off"] .philosophy-center::after { animation: none; opacity: 0; }
+
+/* ---------- Qualification seal shimmer ---------- */
+.qual-seal { position: relative; overflow: hidden; }
+.qual-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sealShine 4.5s ease-in-out infinite;
+}
+@keyframes sealShine { 0%, 60% { transform: translateX(-120%); } 80%, 100% { transform: translateX(120%); } }
+html[data-motion="off"] .qual-seal::after { animation: none; }
+
+/* ---------- Testimonial stars ---------- */
+.testi-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 18px;
+  color: var(--saffron-deep);
+}
+.testi-stars svg { width: 19px; height: 19px; }
+.testi-slide .testi-stars svg {
+  opacity: 0;
+  transform: scale(0.4) rotate(-30deg);
+  animation: starPop 0.5s var(--ease-out) forwards;
+}
+.testi-stars svg:nth-child(1) { animation-delay: 0.05s; }
+.testi-stars svg:nth-child(2) { animation-delay: 0.13s; }
+.testi-stars svg:nth-child(3) { animation-delay: 0.21s; }
+.testi-stars svg:nth-child(4) { animation-delay: 0.29s; }
+.testi-stars svg:nth-child(5) { animation-delay: 0.37s; }
+@keyframes starPop { to { opacity: 1; transform: scale(1) rotate(0); } }
+
+/* ---------- Why number badges ---------- */
+.why-card { position: relative; overflow: hidden; }
+.why-num {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--saffron-soft);
+  line-height: 1;
+  transition: color 0.3s, transform 0.3s var(--ease-out);
+}
+.why-card:hover .why-num { color: var(--saffron); transform: scale(1.12) rotate(-4deg); }
+
+/* ---------- Contact location pulse ---------- */
+.pin-pulse { position: relative; }
+.pin-pulse::before, .pin-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 2px solid var(--maroon);
+  opacity: 0;
+  animation: pinRing 2.6s ease-out infinite;
+}
+.pin-pulse::after { animation-delay: 1.3s; }
+@keyframes pinRing { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.7); opacity: 0; } }
+html[data-motion="off"] .pin-pulse::before, html[data-motion="off"] .pin-pulse::after { animation: none; }
+
+/* ---------- Animated section eyebrow shimmer (subtle) ---------- */
+.hero-shloka { background-size: 200% 100%; }
+
+/* ---------- Impact radial gauges row ---------- */
+.gauge-row--deep { margin-top: clamp(36px, 5vw, 52px); }
+.gauge-row--deep .gauge-center strong { color: #FBF1DE; }
+.gauge-row--deep .gauge-center span { color: rgba(244, 227, 206, 0.62); }
+
+/* ============================================================
+   Hero popup chips + extra colour + Why-section visualisation
+   ============================================================ */
+
+/* ---------- Coloured floating glyphs ---------- */
+.float-glyph--green { color: rgba(30, 107, 78, 0.16); }
+.float-glyph--gold { color: rgba(188, 154, 82, 0.22); }
+
+/* ---------- Softly tinted section background ---------- */
+.section--tint {
+  background:
+    radial-gradient(78% 60% at 8% 0%, rgba(30, 107, 78, 0.07), transparent 58%),
+    radial-gradient(72% 60% at 100% 100%, rgba(221, 122, 28, 0.08), transparent 55%);
+}
+
+/* ---------- Why-parents visualisation band ---------- */
+.why-viz {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(22px, 4vw, 34px);
+  margin-bottom: 28px;
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 820px) { .why-viz { grid-template-columns: 234px 1fr; gap: 46px; } }
+.why-viz-chart { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.why-viz-title {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--saffron-deep);
+}
+.why-viz-chart .donut-center-num { fill: var(--maroon-deep); }
+.why-viz-chart .donut-center-sub { fill: var(--ink-soft); }
+.why-viz-chart .chart-legend li { color: var(--ink); }
+.why-viz-chart .chart-legend .lg-val { color: var(--saffron-deep); }
+.why-viz-lead {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.4;
+  color: var(--maroon);
+  margin-bottom: 18px;
+}
+.gauge-row--why { margin-top: 0; }
+.gauge-row--why .gauge-center span { font-size: 9.5px; }
